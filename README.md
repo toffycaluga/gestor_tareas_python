@@ -17,7 +17,7 @@ Cada usuario se autentica con el sistema nativo de Django y sus tareas se almace
 
 ## Requisitos
 
-- Python 3.10+
+- Python 
 - pip / venv
 
 ## Instalación
