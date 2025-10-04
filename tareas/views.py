@@ -13,19 +13,23 @@ def home(request):
     return render(request, "home.html")
 
 def signup(request):
+    # si ya está logueado, mándalo al home
     if request.user.is_authenticated:
-        return redirect("tareas:lista")
+        return redirect("home")
+
     if request.method == "POST":
         form = UserCreationForm(request.POST)
         if form.is_valid():
             user = form.save()
-            login(request, user)
+            login(request, user)  # inicia sesión automáticamente
             messages.success(request, "Registro exitoso. ¡Bienvenido!")
-            return redirect("tareas:lista")
+            return redirect("home")  # <- aquí cambiamos la redirección
+        else:
+            messages.error(request, "Revisa los errores del formulario.")
     else:
         form = UserCreationForm()
-    return render(request, "registration/signup.html", {"form": form})
 
+    return render(request, "registration/signup.html", {"form": form})
 @login_required
 def lista_tareas(request):
     key = _session_key(request.user)
