@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Nueva tarea{% endblock %}
+{% block content %}
+<h2>Nueva tarea</h2>
+<form method="post" class="mt-3" novalidate>
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-primary">Guardar</button>
+  <a class="btn btn-secondary" href="{% url 'tareas:lista' %}">Cancelar</a>
+</form>
+{% endblock %}

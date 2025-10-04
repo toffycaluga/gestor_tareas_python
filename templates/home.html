@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Inicio · Gestor de Tareas{% endblock %}
+{% block content %}
+<div class="p-5 bg-light rounded-3">
+  <h1 class="display-6">Gestor de Tareas</h1>
+  <p class="lead">Autentícate para gestionar tus tareas en memoria.</p>
+  {% if user.is_authenticated %}
+    <a class="btn btn-primary" href="{% url 'tareas:lista' %}">Ir a mis tareas</a>
+  {% else %}
+    <a class="btn btn-primary me-2" href="{% url 'login' %}">Iniciar sesión</a>
+    <a class="btn btn-outline-secondary" href="{% url 'tareas:signup' %}">Registrarme</a>
+  {% endif %}
+</div>
+{% endblock %}
